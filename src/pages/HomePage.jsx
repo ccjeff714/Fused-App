@@ -5,7 +5,7 @@ import HomeSessionScreen from '../components/session/HomeSessionScreen'
 // (see App.jsx's activeTask handling). This page is just the Today screen.
 export default function HomePage({
   session, startSession, onSessionStarted, captureOpen, onCloseCapture,
-  roles, createRole, projects,
+  roles, createRole, projects, onOpenPrint,
 }) {
   return (
     <HomeSessionScreen
@@ -17,6 +17,7 @@ export default function HomePage({
       roles={roles}
       createRole={createRole}
       projects={projects}
+      onOpenPrint={onOpenPrint}
     />
   )
 }

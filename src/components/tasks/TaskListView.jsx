@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { tierInfo, statusLabel } from '../../lib/taskDisplay'
 import TaskCard from './TaskCard'
 import TaskEditModal from './TaskEditModal'
+import { matchesTaskSearch } from '../../lib/dailySheet'
 
 const STATUSES = ['not_started', 'in_progress', 'blocked', 'done']
 const PRIORITY_TIERS = ['critical', 'high_priority', 'medium_priority', 'low_priority']
@@ -13,6 +14,7 @@ export default function TaskListView({
   const [priorityFilter, setPriorityFilter] = useState('all')
   const [projectFilter, setProjectFilter] = useState('all')
   const [roleFilter, setRoleFilter] = useState('all')
+  const [search, setSearch] = useState('')
   const [editingTaskId, setEditingTaskId] = useState(null)
 
   const editingTask = tasks.find((t) => t.id === editingTaskId) ?? null
@@ -23,9 +25,10 @@ export default function TaskListView({
       if (priorityFilter !== 'all' && task.priority_tier !== priorityFilter) return false
       if (projectFilter !== 'all' && task.project_id !== projectFilter) return false
       if (roleFilter !== 'all' && task.role_id !== roleFilter) return false
+      if (!matchesTaskSearch(task, search)) return false
       return true
     })
-  }, [tasks, statusFilter, priorityFilter, projectFilter, roleFilter])
+  }, [tasks, statusFilter, priorityFilter, projectFilter, roleFilter, search])
 
   const handleDelete = (task) => {
     if (window.confirm(`Delete "${task.title}"?`)) {
@@ -41,6 +44,16 @@ export default function TaskListView({
       {error && <p className="error-text">{error}</p>}
 
       <div className="filter-bar">
+        <div className="filter-group">
+          <span className="eyebrow">Search</span>
+          <input
+            type="search"
+            className="select search-input"
+            placeholder="Title or #142"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
         <div className="filter-group">
           <span className="eyebrow">Status</span>
           <div className="filter-chips">

@@ -17,6 +17,7 @@ export default function TaskCard({ task, projects, roles, onUpdate, onOpen, onSt
       <div className="task-card-main">
         <div className={done ? 'task-card-title done' : 'task-card-title'}>{task.title}</div>
         <div className="task-card-meta">
+          {task.short_id != null && <span className="meta-chip short-id tnum">#{task.short_id}</span>}
           <span className="meta-chip">
             <IconCalendar size={15} />
             <span>{formatDueDate(task.due_date)}</span>

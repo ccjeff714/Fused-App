@@ -1,0 +1,161 @@
+/* Daily sheet print view (DailySheet_Step1_Handoff_Spec.md §2.3, §2.5).
+   The sheet uses plain black on white on purpose, in light and dark mode
+   alike: it's paper, and Step 2 reads it back from a photo. Sizes are in
+   inches so the screen preview matches the printout. Row height here and
+   EXTRA_LINE_BUDGET in lib/dailySheet.js are tuned together. */
+
+.print-route {
+  min-height: 100vh;
+  background: var(--surface-sunken);
+  padding-bottom: 32px;
+}
+
+.print-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.print-toolbar-status { flex: 1; font-size: var(--text-sm); color: var(--text-secondary); padding: 0 20px; }
+.print-loading { padding: 24px; }
+
+.print-stage { display: flex; justify-content: center; padding: 24px 12px; overflow-x: auto; }
+
+.daily-sheet {
+  --ds-row: 0.28in;
+  --ds-ink: #111;
+  --ds-rule: #9a9a9a;
+  box-sizing: border-box;
+  width: 8.5in;
+  height: 11in;
+  padding: 0.4in;
+  flex: none;
+  background: #fff;
+  color: var(--ds-ink);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 10pt;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.daily-sheet *, .daily-sheet *::before, .daily-sheet *::after { box-sizing: border-box; }
+.daily-sheet h3 { margin: 0; }
+
+.ds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 0.62in;
+  border-bottom: 2px solid var(--ds-ink);
+  padding-bottom: 0.06in;
+}
+.ds-weekday { font-size: 18pt; font-weight: 700; }
+.ds-date { font-size: 11pt; color: #444; }
+.ds-header-right { display: flex; align-items: center; gap: 0.12in; }
+.ds-code { font-size: 10pt; font-weight: 600; letter-spacing: 0.02em; }
+.ds-qr { display: block; width: 0.55in; height: 0.55in; }
+.ds-qr svg { width: 100%; height: 100%; display: block; }
+
+.ds-quote {
+  margin-top: 0.1in;
+  padding: 0.08in 0.14in;
+  border-left: 3px solid var(--ds-ink);
+  background: #f2f2f2;
+  font-style: italic;
+  font-size: 10.5pt;
+  max-height: 0.5in;
+  overflow: hidden;
+}
+
+.ds-columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2.55in;
+  gap: 0.25in;
+  margin-top: 0.14in;
+  min-height: 0;
+}
+.ds-left, .ds-right { display: flex; flex-direction: column; gap: 0.12in; min-height: 0; }
+.ds-left > section:not(.ds-notes) { flex: none; }
+.ds-notes { margin-top: auto; }
+
+.ds-heading {
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--ds-ink);
+  padding-bottom: 0.03in;
+  margin-bottom: 0.03in !important;
+}
+.ds-hint { font-weight: 400; text-transform: none; letter-spacing: 0; color: #666; font-size: 8pt; margin-left: 0.08in; }
+.ds-hint-block { display: block; margin: 0 0 0.02in; }
+
+.ds-row {
+  display: flex;
+  align-items: center;
+  gap: 0.08in;
+  height: var(--ds-row);
+  border-bottom: 1px solid #e2e2e2;
+}
+.ds-row-sub { padding-left: 0.26in; font-size: 9pt; }
+.ds-box {
+  flex: none;
+  width: 0.15in;
+  height: 0.15in;
+  border: 1.3px solid var(--ds-ink);
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.ds-id { flex: none; min-width: 0.5in; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ds-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-focus { flex: none; display: flex; gap: 0.05in; }
+.ds-focus span { width: 0.13in; height: 0.13in; border: 1.2px solid var(--ds-ink); border-radius: 50%; box-sizing: border-box; }
+.ds-more, .ds-empty { height: var(--ds-row); display: flex; align-items: center; color: #555; font-style: italic; }
+
+.ds-line { height: 0.3in; border-bottom: 1px solid var(--ds-rule); }
+.ds-line-inline { flex: 1; height: auto; align-self: stretch; }
+
+.ds-hour { display: flex; align-items: flex-end; gap: 0.08in; height: 0.36in; }
+.ds-hour-label { width: 0.42in; font-size: 8.5pt; color: #444; text-align: right; padding-bottom: 0.02in; }
+.ds-hour-line { flex: 1; border-bottom: 1px solid var(--ds-rule); align-self: stretch; }
+
+.ds-future { display: flex; align-items: center; gap: 0.08in; height: 0.36in; }
+
+.ds-review { margin-top: 0.14in; }
+.ds-review-row { display: flex; align-items: stretch; gap: 0.1in; height: 0.32in; }
+.ds-review-label { flex: none; width: 1.75in; display: flex; align-items: flex-end; padding-bottom: 0.03in; font-size: 9.5pt; }
+
+.ds-legend {
+  margin-top: 0.1in;
+  font-size: 8pt;
+  color: #555;
+  text-align: center;
+}
+
+@media print {
+  @page { size: letter; margin: 0; }
+
+  html, body, #root, .print-route {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .print-toolbar, .print-route > .error-text { display: none !important; }
+  .print-stage { padding: 0; display: block; overflow: visible; }
+  .daily-sheet {
+    box-shadow: none;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

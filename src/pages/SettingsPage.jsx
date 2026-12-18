@@ -2,6 +2,7 @@ import { useSettings } from '../hooks/useSettings'
 import TimerSettingsSection from '../components/settings/TimerSettingsSection'
 import CelebrationSettingsSection from '../components/settings/CelebrationSettingsSection'
 import SessionBackgroundUpload from '../components/settings/SessionBackgroundUpload'
+import DailySheetSettingsSection from '../components/settings/DailySheetSettingsSection'
 
 export default function SettingsPage({ session, signOut }) {
   const { settings, loading, error, updateSettings } = useSettings(session)
@@ -23,6 +24,8 @@ export default function SettingsPage({ session, signOut }) {
 
             <h2 className="eyebrow settings-section-label spaced">Session</h2>
             <SessionBackgroundUpload session={session} settings={settings} updateSettings={updateSettings} />
+
+            <DailySheetSettingsSection settings={settings} updateSettings={updateSettings} />
 
             <h2 className="eyebrow settings-section-label spaced">Account</h2>
             <div className="settings-row">

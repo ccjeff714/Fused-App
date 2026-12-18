@@ -870,3 +870,22 @@
   flex-direction: column;
   gap: 20px;
 }
+
+/* ── Daily sheet, step 1 ─────────────────────────────────────────── */
+/* Short task number chip on cards (#142) */
+.short-id { color: var(--text-tertiary); font-size: var(--text-sm); }
+
+/* Text inputs that borrow .select's box, minus its dropdown arrow */
+.select.search-input { background-image: none; padding-right: 14px; min-width: 160px; }
+
+.quote-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.quote-item {
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+.quote-text { color: var(--text-primary); font-style: italic; }
+.quote-add { display: flex; gap: 8px; align-items: center; }
+.quote-add .search-input { flex: 1; }
+
+.print-sheet-button { margin-top: 16px; }
