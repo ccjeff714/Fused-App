@@ -10,7 +10,7 @@ import TaskDetailPanel from '../tasks/TaskDetailPanel'
 
 export default function HomeSessionScreen({
   session, startSession, onSessionStarted, captureOpen, onCloseCapture,
-  roles, createRole, projects,
+  roles, createRole, projects, onOpenPrint,
 }) {
   const { tasks, createTask, updateTask } = useTasks(session)
   const { topThree, loading, error, setOverride, refetch } = useTopThree(session)
@@ -55,6 +55,11 @@ export default function HomeSessionScreen({
         <div className="eyebrow" style={{ marginBottom: 12 }}>Today</div>
         <h1 className="screen-title">Today's Top 3</h1>
         <p className="screen-subtitle">Three tasks, chosen by due date and priority. Start one and everything else gets out of the way.</p>
+        {onOpenPrint && (
+          <button type="button" className="btn btn-outline btn-sm print-sheet-button" onClick={onOpenPrint}>
+            Print today's sheet
+          </button>
+        )}
       </header>
 
       {error && <p className="error-text">{error}</p>}

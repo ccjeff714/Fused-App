@@ -53,7 +53,9 @@ export default function TaskDetailPanel({ task, projects, roles, onUpdate, onCre
       <aside className="task-panel" onClick={(e) => e.stopPropagation()}>
         <div className="panel-header">
           <div>
-            <div className="eyebrow" style={{ marginBottom: 10 }}>Task detail</div>
+            <div className="eyebrow" style={{ marginBottom: 10 }}>
+              Task detail{task.short_id != null && <span className="tnum"> · #{task.short_id}</span>}
+            </div>
             <h2 className="panel-title">{task.title}</h2>
           </div>
           <button type="button" className="panel-close" onClick={onClose} aria-label="Close">

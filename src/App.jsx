@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { useAuth } from './hooks/useAuth'
 import { useSession } from './hooks/useSession'
 import { useTheme } from './hooks/useTheme'
@@ -14,6 +14,10 @@ import ProjectsPage from './pages/ProjectsPage'
 import SettingsPage from './pages/SettingsPage'
 import SessionFlow from './components/session/SessionFlow'
 import './App.css'
+
+// Loaded only when the print view opens, so the QR code library stays out
+// of the main bundle.
+const PrintSheetPage = lazy(() => import('./pages/PrintSheetPage'))
 
 export default function App() {
   const { session, loading, signOut } = useAuth()
@@ -67,6 +71,17 @@ export default function App() {
     )
   }
 
+  // The printable daily sheet (DailySheet_Step1_Handoff_Spec.md §2.1) also
+  // takes the whole window: no sidebar on screen, nothing but the page on
+  // paper.
+  if (route === 'print') {
+    return (
+      <Suspense fallback={<p>Loading...</p>}>
+        <PrintSheetPage session={session} onBack={() => setRoute('today')} />
+      </Suspense>
+    )
+  }
+
   // Quick capture is shared shell chrome (AppShell renders the button) —
   // each page still owns its own TaskCaptureModal, just controlled via
   // these props, so newly created tasks land in that page's own
@@ -76,6 +91,7 @@ export default function App() {
     session, startSession, onSessionStarted: handleSessionStarted,
     captureOpen, onCloseCapture: () => setCaptureOpen(false),
     roles, createRole, projects, createProject,
+    onOpenPrint: () => setRoute('print'),
   }
 
   let content

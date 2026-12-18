@@ -11,6 +11,9 @@ const DEFAULT_SETTINGS = {
   show_success_screen: true,
   success_screen_gif: true,
   success_sound_effect: true,
+  // Daily sheet quote list (DailySheet_Step1_Handoff_Spec.md §3) — one
+  // prints at the top of each sheet, rotating by date.
+  quotes: [],
   // session_background_url is intentionally absent from defaults — its
   // absence is the normal case until a user uploads an image (see
   // Phase2_Handoff_Spec.md A6a), not an error state.
